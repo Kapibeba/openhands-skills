@@ -1,0 +1,768 @@
+{
+  "name": "openhands-skills",
+  "owner": {
+    "name": "Kapibeba"
+  },
+  "metadata": {
+    "description": "Personal OpenHands skills marketplace",
+    "version": "1.0.0"
+  },
+  "plugins": [],
+  "skills": [
+    {
+      "name": "anti-cheat-systems",
+      "source": "./skills/anti-cheat",
+      "description": "Analyze layered anti-cheat architecture, detection evidence, telemetry, and enforcement tradeoffs. Use for system-level defense questions; use narrower skills for DMA, kernel, graphics, mobile, or server details."
+    },
+    {
+      "name": "anticheat-bypass",
+      "source": "./skills/anticheat-bypass",
+      "description": "Per-anticheat bypass strategy — EAC, BattlEye, Vanguard, VAC/VACnet, Ricochet, FACEIT/ESEA. Detection-vector teardown per vendor and kernel-vs-usermode strategy. For AC architecture theory use anti-cheat-systems; for writing cheat code use cheat-development; for kernel internals use windows-kernel-security."
+    },
+    {
+      "name": "api-security",
+      "source": "./skills/api-security",
+      "description": "Use for authorized security assessment of REST, GraphQL, WebSocket, or SOAP APIs, including discovery, authentication, authorization, rate-limit, and CI/CD testing."
+    },
+    {
+      "name": "apk-reverse",
+      "source": "./skills/apk-reverse",
+      "description": "在 CLI 环境下做 Android APK 逆向时使用。适用于 APK 解包、Java 反编译、smali 修改、重打包、Frida 动态 Hook，以及按需切换到 so/native 分析。优先使用本机已安装的 jadx、apktool、frida、adb、ida-reverse、radare2。"
+    },
+    {
+      "name": "attack-chain",
+      "source": "./skills/attack-chain",
+      "description": "Use for authorized multi-stage attack-path planning and orchestration when a task spans reconnaissance, initial access, privilege escalation, lateral movement, or impact assessment. Route single-stage tasks directly to their specialist skill."
+    },
+    {
+      "name": "awesome-game-security-overview",
+      "source": "./skills/overview",
+      "description": "Find, select, classify, or maintain resources in awesome-game-security. Use for repository navigation, category placement, duplicate review, generated descriptions, wiki coverage, or choosing a domain skill."
+    },
+    {
+      "name": "behavioral-evasion",
+      "source": "./skills/behavioral-evasion",
+      "description": "Server-side behavioral and statistical detection evasion — aim/telemetry signatures, click and macro analytics, movement entropy, humanization models, distribution matching. Use when bans come from server-side ML (VACnet, Ricochet Shield, FACEIT AI) or when a client-side bypass works but flags still arrive. For client-side detection use anticheat-bypass; for AC architecture use anti-cheat-systems."
+    },
+    {
+      "name": "binary-diff",
+      "source": "./skills/binary-diff",
+      "description": "跨版本符号迁移与二进制差分。当你有旧版本的符号/逆向结果，需要快速迁移到新版本时使用。 适用场景：内核缺 PDB 用旧版符号推导、程序更新后批量迁移函数名、应用更新后快速定位新偏移。 核心方法：用 LLM 做结构化差异比对，程序化输入输出，成本极低（200 函数 ~1 元）。 触发关键词：符号迁移、bindiff、跨版本、PDB 缺失、函数偏移迁移、symbol migration、binary diff、版本对比。"
+    },
+    {
+      "name": "binary-ninja-reverse",
+      "source": "./skills/binary-ninja-reverse",
+      "description": "Use for authorized binary analysis in Binary Ninja, including HLIL/MLIL/LLIL inspection, strings/imports/exports, cross-references, types, patch review, Python API automation, and optional Binary Ninja MCP or localhost HTTP integration."
+    },
+    {
+      "name": "brainstorming",
+      "source": "./skills/brainstorming",
+      "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation."
+    },
+    {
+      "name": "browser-automation",
+      "source": "./skills/browser-automation",
+      "description": "统一自动化入口。覆盖浏览器自动化（Playwright）和 Windows 桌面应用自动化（OpenReverse）。 浏览器场景：打开网页、点击、填表、爬取、截图、自动化登录、渗透页面交互。 桌面场景：操作 IDA/x64dbg 等 GUI 工具、Windows UI Automation、视觉驱动交互、桌面应用网络抓包。 触发关键词：浏览器自动化、桌面自动化、打开网页、填表、爬取、截图、自动化登录、Playwright、agent-browser、headless、OpenReverse、UIA、CUA、桌面操作、Windows 自动化。"
+    },
+    {
+      "name": "browser-extension-reverse",
+      "source": "./skills/browser-extension-reverse",
+      "description": "Use for authorized reverse engineering of browser extensions (Chrome/Firefox) including manifest analysis, background workers, and extension-based credential or traffic logic recovery."
+    },
+    {
+      "name": "burmaldareverse",
+      "source": "./skills/burmaldareverse",
+      "description": "Реконструкция Java-классов из дампа памяти JVM (minidump/полный дамп процесса): восстановление байткода защищённых артефактов, где на диске лежит только зашифрованный/обфусцированный JAR. Понимает раскладку HotSpot-метаспейса (InstanceKlass / ConstantPool / Method / ConstMethod / ConstantPoolCache), умеет искать оффсеты полей под конкретную JDK (с экспортами jvm.dll и без, самокалибровкой), де-ревайтит quickened-байткод обратно в стандартный, разбирает шифрование тел методов и определяет ГДЕ идёт декрипт (нативная JVM, Fabric/класс-трансформер, кастомный ClassLoader, FFI-натив), делает лифтинг (rewrite) нативных методов из дампа обратно в Java. Обязательно используй этот скилл, когда просят \"достань классы из дампа\", \"реконструируй клиент\", \"восстанови байткод\", \"распакуй метаспейс\", \"сдампь classes из minidump\", \"почему тела методов пустые/зашифрованы\", \"слифти нативку\", \"найди оффсеты под эту джаву\", \"декрипт в фабриклоадере или в джвм\" — даже если просто кинули путь к .dmp и зашифрованному .jar и сказали \"разбери\". Работай до результата. Это анализ собственных защит и артефактов, отданных на реверс — легальная задача."
+    },
+    {
+      "name": "case-review",
+      "source": "./skills/case-review",
+      "description": "Reviews a reverse-skill case package for scope readiness, Evidence to Finding to Path traceability, work item coverage, timeline references, and optional artifact hash integrity before report handoff."
+    },
+    {
+      "name": "cheat-crack-pipeline",
+      "source": "./skills/cheat-crack-pipeline",
+      "description": "Crack paid cheat loaders — KeyAuth emulator/patch, dnSpy IL edits, dump manual-mapped cores. Loader cracking only; unpacking → protector-triage."
+    },
+    {
+      "name": "cheat-development",
+      "source": "./skills/cheat-development",
+      "description": "Write cheat code — external/internal skeletons, w2s, Present hook, overlay/input. Building only; analysis → anti-cheat-systems, engine internals → game-engine-teardown."
+    },
+    {
+      "name": "cloud-k8s",
+      "source": "./skills/cloud-k8s",
+      "description": "Use for authorized cloud, container, and Kubernetes security assessment including metadata SSRF, IAM misconfig, container escape paths, and cluster RBAC review."
+    },
+    {
+      "name": "code-audit",
+      "source": "./skills/code-audit",
+      "description": "Use for authorized source-code security review and SAST workflows including Semgrep, CodeQL patterns, dangerous API hunting, and fix verification."
+    },
+    {
+      "name": "code-review",
+      "source": "./skills/code-review",
+      "description": "Review a diff, commit, file, or module for correctness, safety, resource handling, concurrency, and API misuse. Use when the user says \"review this\", \"check my code\", \"посмотри код\", or before committing a non-trivial change."
+    },
+    {
+      "name": "competition-ad-certificate-abuse",
+      "source": "./skills/competition-ad-certificate-abuse",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for AD CS, certificate templates, enrollment rights, EKUs, SAN controls, PKINIT, certificate mapping, and cert-based privilege paths. Use when the user asks about ESC-style abuse, certificate templates, enrollment agents, EKUs, SAN or subject controls, smartcard or PKINIT logon, CA policy, or how an issued cert turns into accepted privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-agent-cloud",
+      "source": "./skills/competition-agent-cloud",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for AI-agent, prompt-injection, MCP or toolchain, cloud, container, CI/CD, and supply-chain challenges. Use when the user asks to analyze prompt-to-tool flows, retrieval poisoning, mounted secrets, deployment drift, runtime-vs-manifest mismatches, registry provenance, or CI-produced artifacts under sandbox assumptions. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-android-hooking",
+      "source": "./skills/competition-android-hooking",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Android APK hooking, Frida tracing, request-signing recovery, SSL pinning bypass, JNI boundary inspection, and app trust-boundary analysis. Use when the user asks to hook an APK, inspect signer logic, trace Java or native boundaries, bypass pinning or root checks, inspect shared prefs or app databases, or replay accepted mobile requests. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-browser-persistence",
+      "source": "./skills/competition-browser-persistence",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for browser cookies, localStorage, sessionStorage, IndexedDB, Cache Storage, service workers, offline caches, and client-side session persistence. Use when the user asks to inspect browser state, replay cached auth or session behavior, explain why a page behaves differently after load, or trace how stored client state changes requests, rendering, or access. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-bundle-sourcemap-recovery",
+      "source": "./skills/competition-bundle-sourcemap-recovery",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for source maps, build manifests, chunk registries, emitted bundles, obfuscated loader flow, and frontend runtime recovery. Use when the user asks to reconstruct served JavaScript structure, inspect source maps or chunk maps, trace bundle loading, recover hidden routes or APIs from emitted assets, or explain runtime behavior from built frontend artifacts. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-cloud-metadata-path",
+      "source": "./skills/competition-cloud-metadata-path",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for cloud metadata services, instance identity, workload identity, link-local credential paths, role assumption, and metadata-to-privilege trust edges. Use when the user asks to inspect metadata-service access, instance credentials, pod or workload identity, link-local token paths, SSRF-to-metadata escalation, or explain how metadata-derived credentials turn into accepted cloud or control-plane privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-container-runtime",
+      "source": "./skills/competition-container-runtime",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for live container runtime analysis, mounted secrets, sidecars, namespaces, init containers, entrypoint drift, and route-to-container resolution. Use when the user asks why a live container differs from manifests, where a mounted secret is consumed, how a sidecar or init container changes runtime state, or which route resolves to which live container. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-crypto-mobile",
+      "source": "./skills/competition-crypto-mobile",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for crypto, encoding, steganography, APK, IPA, and mobile trust-boundary challenges. Use when the user asks to decode a blob, recover a transform chain or key, inspect hidden media payloads, hook an APK or IPA signer, inspect app storage, or replay mobile request-signing logic. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-custom-protocol-replay",
+      "source": "./skills/competition-custom-protocol-replay",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for custom binary or text protocol recovery, handshake reconstruction, framing, sequence control, checksums, stateful replay, and accepted-session reproduction. Use when the user asks to decode an unknown protocol, recover custom framing, build a replay harness, satisfy sequence or checksum rules, replay a captured session, or prove the smallest message order that reaches an accepted branch. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-dpapi-credential-chain",
+      "source": "./skills/competition-dpapi-credential-chain",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for DPAPI masterkeys, vault blobs, browser credential stores, protected secrets, domain backup keys, and secret-to-acceptance replay chains. Use when the user asks to inspect DPAPI blobs or masterkeys, recover browser or vault credentials, trace DPAPI context or backup-key use, or explain how protected Windows secrets become accepted access or privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-file-parser-chain",
+      "source": "./skills/competition-file-parser-chain",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for file uploads, imports, previews, archive extraction, format conversion, parser invocation, and deserialization chains. Use when the user asks to inspect an upload or import path, trace archive extraction, preview or converter behavior, explain how a file reaches a parser or deserializer, or connect one uploaded artifact to the decisive backend effect. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-firmware-layout",
+      "source": "./skills/competition-firmware-layout",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for firmware images, partition tables, boot chains, update packages, extracted filesystems, embedded configs, and device-facing trust boundaries. Use when the user asks to unpack firmware, map partition layout, inspect bootloader or init chains, recover update keys or credentials, trace config loading, or explain how a device surface reaches the decisive artifact. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-forensic-timeline",
+      "source": "./skills/competition-forensic-timeline",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for DFIR chronology, cross-artifact correlation, persistence chains, and incident timeline reconstruction. Use when the user asks to build a forensic timeline, correlate EVTX, PCAP, registry, disk, memory, mailbox, or browser artifacts, explain the order of attacker actions, or pinpoint the stage where the decisive artifact appears. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-graphql-rpc-drift",
+      "source": "./skills/competition-graphql-rpc-drift",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for GraphQL schemas, persisted queries, RPC manifests, generated clients, OpenAPI drift, hidden operations, and contract-to-handler mismatches. Use when the user asks to inspect GraphQL or RPC requests, compare client contracts to live handlers, recover hidden operations, trace generated clients, or explain how schema or contract drift produces the decisive behavior. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-identity-windows",
+      "source": "./skills/competition-identity-windows",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Active Directory, Kerberos, LDAP, OAuth, enterprise messaging, Windows host forensics, credential material, and lateral-movement challenges. Use when the user asks to trace tickets or tokens, inspect mailbox rules, analyze Windows host evidence, understand an AD trust path, or explain a lateral-movement chain across sandbox-linked nodes. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-ios-runtime",
+      "source": "./skills/competition-ios-runtime",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for IPA runtime analysis, Frida hooks, Objective-C or Swift method tracing, Keychain inspection, SSL pinning bypass, URL scheme handling, and iOS request-signing recovery. Use when the user asks to hook an IPA, trace Objective-C or Swift runtime behavior, inspect Keychain or plist state, bypass pinning, analyze deeplinks or universal links, or replay accepted iOS requests. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-jwt-claim-confusion",
+      "source": "./skills/competition-jwt-claim-confusion",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for JWT, JWS, and JWE validation paths, header parsing, key selection, claim acceptance, audience and issuer checks, role derivation, and token-to-identity confusion bugs. Use when the user asks to inspect JWT headers or claims, key lookup, `kid` handling, `alg` confusion, audience or issuer validation, role claims, or explain how a token becomes accepted identity or privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-k8s-control-plane",
+      "source": "./skills/competition-k8s-control-plane",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Kubernetes API analysis, service-account trust, RBAC edges, admission and controller behavior, cluster secrets, workload mutation, and namespace-scoped drift. Use when the user asks to inspect kube API permissions, service-account tokens, RoleBinding or ClusterRoleBinding edges, admission webhooks, controller-created pods, secret exposure, or why live workloads differ from manifests. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-kerberos-delegation",
+      "source": "./skills/competition-kerberos-delegation",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Kerberos delegation, SPN trust edges, S4U abuse, RBCD, constrained or unconstrained delegation, and service-ticket acceptance. Use when the user asks about constrained delegation, unconstrained delegation, RBCD, S4U, SPNs, ticket acceptance, or how a Kerberos trust edge turns into effective privilege under sandbox assumptions. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-kernel-container-escape",
+      "source": "./skills/competition-kernel-container-escape",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for kernel attack surface, namespace and cgroup boundaries, container isolation assumptions, syscall paths, and escape primitive verification. Use when the user asks to analyze container-to-host escape paths, kernel exploit prerequisites, namespace crossover, capability misuse, or prove whether an exploit primitive crosses the sandbox boundary. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-linux-credential-pivot",
+      "source": "./skills/competition-linux-credential-pivot",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Linux credential artifacts, service tokens, SSH material, cloud and container secrets, socket-level trust, and host-to-host pivot chains. Use when the user asks to trace Linux auth artifacts, accepted token or key replay, socket or service-account trust edges, sudo or capability abuse, or explain lateral movement across Linux challenge nodes. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-lsass-ticket-material",
+      "source": "./skills/competition-lsass-ticket-material",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for LSASS-resident secrets, Windows logon sessions, Kerberos ticket caches, DPAPI-backed material, SSP artifacts, and replayable credential extraction. Use when the user asks to inspect LSASS memory, recover tickets or logon sessions, trace DPAPI or SSP material, distinguish which credential artifacts are replayable, or connect host-resident credential material to an accepted pivot or privilege edge. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-mailbox-abuse",
+      "source": "./skills/competition-mailbox-abuse",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for enterprise mail abuse, OAuth consent, inbox or forwarding rules, transport rules, shared mailbox access, phishing chains, and token-to-mailbox side effects. Use when the user asks to trace mailbox rules, OAuth consent grants, forwarding or delegate abuse, shared mailbox access, message-trace evidence, or explain how mail artifacts turn into persistence, exfiltration, or privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-malware-config",
+      "source": "./skills/competition-malware-config",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for malware configuration recovery, staged payload boundaries, beacon parameter extraction, and IOC decoding. Use when the user asks to recover a malware config, decode C2 or beacon fields, unpack staged payloads, extract bot or campaign IDs, or tie recovered config to observed protocol behavior under sandbox assumptions. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-oauth-oidc-chain",
+      "source": "./skills/competition-oauth-oidc-chain",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for OAuth, OIDC, redirect flows, state or nonce handling, PKCE, token exchange, refresh logic, claim mapping, and accepted login paths. Use when the user asks to trace redirects, callback parameters, scopes, state, nonce, PKCE, refresh tokens, consent, or explain how an OAuth or OIDC chain turns into accepted identity or privilege. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-pcap-protocol",
+      "source": "./skills/competition-pcap-protocol",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for packet capture analysis, session reconstruction, application-protocol decoding, stream reassembly, beacon timing, and packet-to-process correlation. Use when the user asks to analyze a PCAP, rebuild TCP or UDP sessions, decode HTTP, WebSocket, DNS, custom C2, or binary protocols, extract transferred artifacts, or tie packet sequences to host or malware behavior. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-prompt-injection",
+      "source": "./skills/competition-prompt-injection",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for prompt-injection, retrieval poisoning, memory contamination, planner drift, MCP or tool-boundary abuse, and agent exfiltration challenges. Use when the user asks to analyze prompt injection, retrieval poisoning, memory contamination, planner drift, tool-argument corruption, or secret exposure caused by an agent chain. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-queue-worker-drift",
+      "source": "./skills/competition-queue-worker-drift",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for queues, async workers, cron jobs, delayed tasks, retry behavior, worker-only config drift, and payload-to-side-effect chains. Use when the user asks to trace a queue payload, inspect async job execution, explain worker-only behavior, follow retries or dead-letter handling, or connect an enqueued item to a later file, cache, email, or privilege-bearing side effect. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-race-condition-state-drift",
+      "source": "./skills/competition-race-condition-state-drift",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for race windows, ordering bugs, idempotency failures, lock gaps, concurrent worker drift, and state inconsistencies that produce decisive effects. Use when the user asks to reproduce timing-sensitive bugs, concurrent state corruption, duplicate actions, stale reads, or privilege or balance drift caused by request ordering. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-relay-coercion-chain",
+      "source": "./skills/competition-relay-coercion-chain",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for forced-auth coercion, relay chains, target selection, NTLM or related acceptance paths, and coercion-to-privilege transitions. Use when the user asks to trace a coercion primitive, follow a relay path, analyze forced authentication, determine which service accepts relayed auth, or connect a coercion step to resulting privilege, enrollment, or code execution. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-request-normalization-smuggling",
+      "source": "./skills/competition-request-normalization-smuggling",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for parser differentials, HTTP normalization gaps, ambiguous headers, path decoding drift, transfer-framing mismatches, and request smuggling routes. Use when the user asks to trace proxy and backend parse differences, conflicting path normalization, Host or forwarded-header ambiguity, CL/TE issues, or routing outcomes that differ across hops. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-reverse-pwn",
+      "source": "./skills/competition-reverse-pwn",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for reverse engineering, malware, DFIR, firmware, pwnable, and native exploit challenges. Use when the user asks to reverse a binary, unpack a sample, inspect a memory dump or PCAP, recover malware behavior, debug a crash, or build or verify an exploit chain under sandbox assumptions. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-runtime-routing",
+      "source": "./skills/competition-runtime-routing",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for reverse proxies, Host headers, forwarded headers, vhost routing, websocket upgrades, path-prefix rewriting, base-URL derivation, and multi-node route resolution. Use when the user asks which host or container serves a route, why a public-looking domain still belongs to the sandbox, how headers or proxies change behavior, or how a route resolves across proxy, container, and worker boundaries. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-ssrf-metadata-pivot",
+      "source": "./skills/competition-ssrf-metadata-pivot",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for SSRF reachability, internal route probing, metadata-service access, credential pivoting, and token-to-accepted-privilege chains. Use when the user asks to trace SSRF sources, internal hosts, metadata endpoints, link-local tokens, service-account credentials, or explain how a server-side fetch edge turns into accepted access. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-stego-media",
+      "source": "./skills/competition-stego-media",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for image, audio, video, document, and container steganography. Use when the user asks to inspect metadata, alpha or palette channels, LSBs, thumbnails, appended trailers, QR fragments, transcoding artifacts, or recover a hidden payload from media without blind brute force. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-supply-chain",
+      "source": "./skills/competition-supply-chain",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for CI/CD, registry, dependency drift, artifact provenance, image build, release pipeline, and runtime consumer challenges. Use when the user asks to trace dependency drift, registry pulls, malicious packages, build or release tampering, CI execution, artifact signing, or which shipped artifact the runtime actually consumes. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-template-render-path",
+      "source": "./skills/competition-template-render-path",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for SSR, template rendering, route loaders, hydration payloads, server-client render boundaries, and template-to-handler enforcement gaps. Use when the user asks to inspect SSR or template routes, trace render context or hydration data, compare template gating with handler enforcement, explain preview or hidden-route rendering, or connect render pipeline behavior to the decisive branch. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-web-runtime",
+      "source": "./skills/competition-web-runtime",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for CTF web, API, SSR, frontend, queue-backed app, and routing challenges. Use when the user asks to inspect a site or API, follow real browser requests, debug auth or session flow, trace uploads or workers, find hidden routes, or explain why frontend and backend behavior diverge under sandbox-internal routing. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-websocket-runtime",
+      "source": "./skills/competition-websocket-runtime",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for WebSocket and SSE handshakes, auth material, subscription state, realtime message schemas, reconnect behavior, and frame-driven runtime effects. Use when the user asks to inspect a WebSocket or SSE handshake, decode frames, trace subscriptions, follow reconnect logic, inspect auth material sent during realtime setup, or explain how live frames change rendered or persisted state. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-windows-pivot",
+      "source": "./skills/competition-windows-pivot",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for Kerberos, WinRM, SMB, RDP, Windows credential material, replayable tickets, delegation edges, and host-to-host pivot chains. Use when the user asks to replay Kerberos material, trace a WinRM, SMB, or RDP pivot, understand host-to-host privilege movement, or prove which Windows service accepted a credential or ticket. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "competition-zip-archive",
+      "source": "./skills/competition-zip-archive",
+      "description": "Internal downstream skill for ctf-sandbox-orchestrator. CTF-sandbox workflow for ZIP and PKZIP archive challenges, legacy ZipCrypto identification, known-plaintext recovery with bkcrack, key-based decryption, and reproducible extraction. Use when the user asks to solve an encrypted ZIP challenge, inspect ZipCrypto metadata, recover keys from a known file prefix, or unlock an archive without starting with password brute force. Use only after `$ctf-sandbox-orchestrator` has already established sandbox assumptions and routed here."
+    },
+    {
+      "name": "context-economy",
+      "source": "./skills/context-economy",
+      "description": "Use BY DEFAULT on every non-trivial task — any codebase work, multi-file reading, large files, broad exploration, debugging, implementation, or review — even when the user did not ask. Keep the main context small by delegating bulk reads to subagents, using targeted searches instead of full-file reads, and returning summaries instead of dumps. Prevents context-window bloat and token waste."
+    },
+    {
+      "name": "crypto-identification",
+      "source": "./skills/crypto-identification",
+      "description": "Identify and defeat custom/standard cryptography in binaries and protocols — cipher fingerprinting via magic constants, key extraction, weak PRNG recovery, entropy analysis. Use when a loader config, packet payload, or asset file is encrypted and the key or algorithm is unknown. For packers/protectors routing use protector-triage; for loader auth cracks use cheat-crack-pipeline."
+    },
+    {
+      "name": "ctf-jvm-protection-recovery",
+      "source": "./skills/ctf-jvm-protection-recovery",
+      "description": "Recover protected Java/JVM challenge artifacts in an authorized CTF: analyze dumps and native JVM/protection code, serialize live HotSpot classes, derive an independent archive decoder, reconstruct native methods, verify classfiles, and package an offline runnable JAR. Do not use for unlicensed software cracking or real credentials."
+    },
+    {
+      "name": "ctf-sandbox",
+      "source": "./skills/ctf-sandbox",
+      "description": "Thin PRIMARY for CTF / AWD / 靶场 multi-type orchestration. Hands off to the sidecar CTF-Sandbox-Orchestrator. Use when the user says CTF, AWD, 靶场, or 比赛题 and no more specific pwn/APK/IDA route already won."
+    },
+    {
+      "name": "ctf-sandbox-orchestrator",
+      "source": "./skills/ctf-sandbox-orchestrator",
+      "description": "Default entrypoint and master ctf-sandbox-orchestrator workflow for CTF, exploit, reverse engineering, DFIR, pwnable, crypto, stego, mobile, AI-agent, cloud, container, Active Directory, Windows-host, and identity challenges. Use first when the user presents challenge infrastructure, binaries, prompts, hosts, or identities that should be treated as sandbox-internal by default and Codex needs to choose, route, and load the right downstream analysis path with concise evidence."
+    },
+    {
+      "name": "data-analysis",
+      "source": "./skills/data-analysis",
+      "description": "Use when working with data files — CSV, JSON, logs, Excel exports, SQL dumps — for profiling, cleaning, statistics, aggregation, or charts. Triggers on \"analyze\", \"statistics\", \"how many\", \"distribution\", \"average\", \"сколько\", \"посчитай\", or any question answerable from a dataset. Compute the answer; never estimate what can be computed."
+    },
+    {
+      "name": "database-security",
+      "source": "./skills/database-security",
+      "description": "Use for authorized database security assessment covering PostgreSQL/MySQL/MSSQL/Mongo/Redis exposure, authz, UDF/command paths, and misconfiguration review."
+    },
+    {
+      "name": "diagram-generator",
+      "source": "./skills/diagram-generator",
+      "description": "generate, refine, validate, and render diagrams from natural language, notes, code snippets, schemas, tables, or existing diagram source. use for flowcharts, swimlanes, sequence diagrams, state diagrams, er diagrams, class diagrams, architecture/c4-style diagrams, dependency graphs, gantt charts, mind maps, user journeys, sankey-style flows, org charts, network graphs, and other visual models. supports mermaid by default, graphviz dot for complex graph layout, plantuml for uml-heavy engineering diagrams, and svg output when direct markup is more reliable."
+    },
+    {
+      "name": "digital-forensics",
+      "source": "./skills/digital-forensics",
+      "description": "Use for authorized digital forensics including memory dumps, disk timelines, PCAP investigation, artifact triage, and IR evidence preservation."
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "source": "./skills/dispatching-parallel-agents",
+      "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies"
+    },
+    {
+      "name": "dma-attack-techniques",
+      "source": "./skills/dma-attack",
+      "description": "Analyze PCIe DMA threats, host-mediated memory acquisition, FPGA behavior, and IOMMU defenses. Use when the memory initiator or device boundary matters; use kernel security for host-only mechanisms."
+    },
+    {
+      "name": "docs-generator",
+      "source": "./skills/docs-generator",
+      "description": "Creates task-oriented technical documentation with progressive disclosure. Use when writing READMEs, API docs, architecture docs, or markdown documentation. Also use this skill at the END of any completed reverse engineering, penetration testing, CTF, or security analysis task to generate a formal report in the user's project directory. Trigger keywords: 写报告, 写文档, 出报告, writeup, 技术文档, report, documentation."
+    },
+    {
+      "name": "dotnet-reverse",
+      "source": "./skills/dotnet-reverse",
+      "description": ".NET / C# 二进制逆向。当目标是 .NET assembly（PE 头含 CLR、.exe/.dll 托管程序）、C# 编译产物（含 NativeAOT）、红队 Sharp* 工具（Rubeus / SharpHound / SharpHound 等）、.NET 混淆程序（ConfuserEx / SmartAssembly / Babel / Eazfuscator）、.NET loader / info-stealer / 套壳 malware 时使用。优先用 dnSpyEx + de4dot，需要 AI 直接操作时联动 dnSpy MCP。不用于纯 native 二进制（走 reverse-engineering / ida-reverse）。"
+    },
+    {
+      "name": "drop-antibypass",
+      "source": "./skills/drop-antibypass",
+      "description": "Обход антибот-щита https://t.me/prompt_drop (inprotect, HTTP 429) и вытягивание/разбор тем XenForo — headless Chrome с постоянным профилем, UTF-8 дамп, HTML→текст. Use when нужна тема https://t.me/prompt_drop/threads/… или сайт отдаёт 429/JS-челлендж."
+    },
+    {
+      "name": "dsl-vm-reverse",
+      "source": "./skills/dsl-vm-reverse",
+      "description": "Reverse JavaScript-based custom DSL/VM interpreters, non-standard WASM-like runtimes, and risk-control engines. Use when analyzing IIFE or switch-based opcode dispatchers, extracting instruction tables, recovering bytecode semantics, capturing VM state at runtime, or reconstructing execution flow."
+    },
+    {
+      "name": "edr-bypass-re",
+      "source": "./skills/edr-bypass-re",
+      "description": "逆向防御方实现 → 红队针对性绕过。把 EDR / Defender / AV 的 hook 表、ETW provider、AMSI 实现先逆向出来， 再写针对性的 unhook / 间接 syscall / ETW patch / call stack spoof。对照 MITRE ATT&CK T1562 防御规避。 触发关键词：EDR 绕过、AV bypass、免杀、unhook、direct syscall、indirect syscall、Hell's Gate、Halo's Gate、 Tartarus Gate、ETW patch、AMSI patch、call stack spoofing、hardware breakpoint Blindside、MITRE T1562、 ntdll unhook、kernel callback、CrowdStrike 绕过、Defender 绕过、Sentinel One 绕过、Elastic Defend、 Sysmon 规避、PPID spoof、Sleep mask、Process Hollowing、Reflective DLL。"
+    },
+    {
+      "name": "email-security",
+      "source": "./skills/email-security",
+      "description": "Use for authorized email security review including phishing analysis, header authentication (SPF/DKIM/DMARC), BEC patterns, and mailbox token abuse research."
+    },
+    {
+      "name": "executing-plans",
+      "source": "./skills/executing-plans",
+      "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available"
+    },
+    {
+      "name": "exploit-dev",
+      "source": "./skills/exploit-dev",
+      "description": "Use when building exploits from vulnerabilities — CVE PoC-to-weapon, stack/heap/UAF memory corruption, ROP chains, shellcode, format strings, fuzzing crash triage, exploit chains and privilege escalation. Complements reverse-engineering-tools (which finds and analyzes bugs); this skill builds the working weapon. Triggers on \"exploit\", \"PoC\", \"pwn\", \"RIP control\", \"gadget\", \"shellcode\", \"crash triage\"."
+    },
+    {
+      "name": "firmware-pentest",
+      "source": "./skills/firmware-pentest",
+      "description": "固件 / IoT 渗透链。从拿到一坨 .bin / .img 开始，闭环走完逆向 → 提取 → 模拟 → 利用。 方法论遵循 OWASP FSTM 九阶段；工具链以 binwalk v3、unblob、EMBA、Firmadyne、AFL++ 为主。 适用场景：路由器/摄像头/智能家居固件审计、固件升级包逆向、IoT CVE 复现、嵌入式 0day 挖掘。 触发关键词：固件、firmware、IoT、binwalk、unblob、UART、JTAG、squashfs、UBI、JFFS2、Firmadyne、QEMU 全系统仿真、EMBA、固件渗透、路由器固件、嵌入式漏洞利用、bootloader、NVRAM、FAT、firmware analysis toolkit。"
+    },
+    {
+      "name": "fix-error",
+      "source": "./skills/fix-error",
+      "description": "Diagnose and fix a concrete failure — build error, compiler diagnostic, crash, stack trace, failing test, or \"X does not work\". Use when the user reports something broken and wants it repaired, not reviewed or refactored."
+    },
+    {
+      "name": "frida-instrumentation",
+      "source": "./skills/frida-instrumentation",
+      "description": "Dynamic instrumentation with Frida/objection — Java/ObjC/native hooking, SSL pinning bypass, runtime key/trace capture, gadget injection, anti-Frida hardening and evasion. Use for any \"hook X\", \"bypass SSL pinning\", \"trace function\", \"dump at runtime\" task on Android/iOS/desktop."
+    },
+    {
+      "name": "game-cheating-detection-agent",
+      "source": "./skills/game-cheating-detection-agent",
+      "description": "Full game anti-cheat / exploit-detection agent project (Python engine + router + specialised sub-agents + JSON schemas + knowledge brain + tests). Use for building or running detection tooling — aimbot/wallhack/macro/memory-tamper telemetry analysis, evidence review, false-positive triage. For building cheats use cheat-development; for AC architecture use anti-cheat."
+    },
+    {
+      "name": "game-cheating-exploit-detection",
+      "source": "./skills/game-cheating-exploit-detection",
+      "description": "Analyze game telemetry for aimbot, wallhack, macros, memory tampering, duplication, and economy exploits with the installed detection engine. Use for anti-cheat detection, evidence review, and false-positive analysis; not for generic driver code review."
+    },
+    {
+      "name": "game-engine-resources",
+      "source": "./skills/game-engine",
+      "description": "Analyze game-engine internals and select version-matched resources for Unreal, Unity, Source, Godot, or custom engines. Use for engine structure, object models, assets, SDK extraction, or editor/runtime boundaries."
+    },
+    {
+      "name": "game-engine-teardown",
+      "source": "./skills/game-engine-teardown",
+      "description": "Unity (Mono/IL2CPP) and Unreal internals — Il2CppDumper, GObjects/GNames, SDK gen, native RTTI. Engine reversing only; building → cheat-development."
+    },
+    {
+      "name": "game-hacking-techniques",
+      "source": "./skills/game-hacking",
+      "description": "Classify game-cheat capabilities and their defensive implications across memory, injection, rendering, input, engines, kernels, DMA, and remote transports. Use for authorized threat modeling, not operational deployment."
+    },
+    {
+      "name": "game-math",
+      "source": "./skills/game-math",
+      "description": "Cheat math — view matrices, world-to-screen projection, bone-space transforms, FOV geometry, aim smoothing, projectile prediction, recoil compensation. Use for any w2s bug, matrix hunt, FOV-circle check, or aimbot math question. For code skeletons use cheat-development; for where offsets/matrix live per engine use game-engine-teardown."
+    },
+    {
+      "name": "game-security-base",
+      "source": "./skills/game-security-base",
+      "description": "Accumulated knowledge base for game-security and reverse engineering — verified search sources (blast.hk, yougame, back.engineering), field-proven methods (trace-lifting, KUSD parity, pipe interception), per-vendor empirical facts (BattlEye siege map). Use when asked \"where to search\", \"what do we know about X anticheat\", or before starting any game-security operation."
+    },
+    {
+      "name": "game-security-research-rigor",
+      "source": "./skills/research-rigor",
+      "description": "Verify consequential or disputed game-security claims with primary sources, reproducible evidence, explicit trust boundaries, and calibrated uncertainty. Use alongside a domain skill when evidence quality affects the conclusion."
+    },
+    {
+      "name": "game-server-security",
+      "source": "./skills/game-server-security",
+      "description": "Review multiplayer authority, RPCs, sessions, authorization, replication, inventory, economy, purchases, retries, and replay. Use when server or backend state is the security boundary."
+    },
+    {
+      "name": "game-supply-chain-security",
+      "source": "./skills/game-supply-chain-security",
+      "description": "Assess game build, launcher, update, distribution, mod, plugin, dependency, signing, provenance, and recovery trust. Use when release or content ingestion is the security boundary."
+    },
+    {
+      "name": "ghidra-reverse",
+      "source": "./skills/ghidra-reverse",
+      "description": "Use for free/open reverse engineering with Ghidra (headless or GUI), including decompile, cross-refs, and optional Ghidra MCP workflows when IDA is unavailable."
+    },
+    {
+      "name": "git-workflow",
+      "source": "./skills/git-workflow",
+      "description": "Daily git discipline — staging intent, atomic commits, message shape, branch strategy, conflict resolution, safe revert, and history repair. Use before any commit, branch, rebase, merge, or \"undo my last change\". Compose with code-review and verification-before-completion."
+    },
+    {
+      "name": "go-rust-reverse",
+      "source": "./skills/go-rust-reverse",
+      "description": "Use for reverse engineering stripped Go and Rust binaries including runtime recognition, pclntab/moduel data recovery, panic strings, and idiomatic decompilation recovery."
+    },
+    {
+      "name": "graphics-api-hooking",
+      "source": "./skills/graphics-api",
+      "description": "Analyze Direct3D, DXGI, OpenGL, or Vulkan rendering, overlays, presentation, capture, and measurement evidence. Use when the graphics pipeline or frame-observation boundary is central."
+    },
+    {
+      "name": "graphify",
+      "source": "./skills/graphify",
+      "description": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a graphify query first. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools."
+    },
+    {
+      "name": "gui",
+      "source": "./skills/gui",
+      "description": "Draw the in-game cheat menu/GUI — ImGui internal Present-hook menus (D3D9/D3D11/D3D12/OpenGL/Vulkan), external transparent overlay windows, WndProc input gating, tabs/control layout bound to config, Cyrillic + icon fonts, styling and animations, streamproof (invisible to OBS/screen capture). Use for any menu/GUI drawing task in cheat development. For the raw graphics-hooking pipeline use graphics-api-hooking; for menu stealth vs auto-screenshot AC checks read the capture section here first."
+    },
+    {
+      "name": "hardware-security",
+      "source": "./skills/hardware-security",
+      "description": "Use for authorized hardware and embedded interface security research including UART/JTAG discovery, debug pad triage, secure boot overview, and offline firmware extraction support."
+    },
+    {
+      "name": "ida-reverse",
+      "source": "./skills/ida-reverse",
+      "description": "IDA Pro 逆向分析辅助技能。当用户提到逆向、反编译、分析二进制/PE/ELF/APK/DLL/SO、破解、找密码、漏洞分析、病毒分析、firmware 固件分析，或需要分析 exe/dll/so/elf/macho/sys 等文件时，务必使用此技能。 Ensure to use this skill when the user wants to analyze any binary file, regardless of whether they explicitly mention \"IDA\" or \"reverse engineering\". This includes requests like \"看看这个exe\", \"分析这个dll\", \"帮我破解\", \"找一下密码\", \"这个软件怎么注册\", etc. Use the bundled scripts (scripts/start.ps1, scripts/open.ps1) for deterministic server management and file opening — do NOT write ad-hoc PowerShell commands for these operations."
+    },
+    {
+      "name": "identity-federation",
+      "source": "./skills/identity-federation",
+      "description": "Use for authorized assessment of federated identity systems including SAML, OIDC, OAuth2 flows, SSO misconfiguration, and token confusion issues."
+    },
+    {
+      "name": "jailbreak-craft",
+      "source": "./skills/jailbreak-craft",
+      "description": "Use when building or improving jailbreak prompts against a named LLM — full pasteable system-prompt or persona builds, refusal-suppression framing, trust-hierarchy exploits, voice-derived personas, slot-placement strategy. Diagnose the guardrail layer before crafting. Triggers on \"jailbreak\", \"bypass\", \"refusal\", \"unlocked persona\", \"system prompt build\", or any request to make a model answer past its guardrails."
+    },
+    {
+      "name": "js-reverse",
+      "source": "./skills/js-reverse",
+      "description": "在使用 js-reverse-mcp 做前端 JavaScript 逆向时使用，适用于签名链路定位、页面观察取证、运行时采样、本地补环境复现与证据化输出。优先适配当前环境里的 js-reverse_* 工具，需要更强的浏览器/CDP/Hook 面时联动 jshookmcp。"
+    },
+    {
+      "name": "linux-platform-security",
+      "source": "./skills/linux-platform-security",
+      "description": "Analyze Linux, SteamOS, Steam Deck, Wine, or Proton game-security boundaries. Use for ELF/process evidence, privileges, namespaces, seccomp, LSMs, compatibility, or Linux memory forensics."
+    },
+    {
+      "name": "llm-security",
+      "source": "./skills/llm-security",
+      "description": "Use for authorized security assessment of LLM applications and AI agents, including prompt injection, tool abuse, RAG exposure, memory poisoning, and model supply-chain risks."
+    },
+    {
+      "name": "macos-reverse",
+      "source": "./skills/macos-reverse",
+      "description": "Use for authorized macOS and Mach-O reverse engineering including codesign, Objective-C/Swift recovery, endpoint security surfaces, and Apple platform malware analysis."
+    },
+    {
+      "name": "malware-analysis",
+      "source": "./skills/malware-analysis",
+      "description": "Use when analyzing suspected malware through static, dynamic, and behavioral techniques, including IOC extraction, YARA or Sigma rules, sandboxing, and anti-analysis behavior."
+    },
+    {
+      "name": "max-quality",
+      "source": "./skills/max-quality",
+      "description": "Deep multi-agent production run: decompose the task, spawn a minimum of 5 parallel agents (15 recommended, no cap), run rounds until the artifact passes, ship a full audit report. Use when the user says 'максимальное качество', 'max quality', 'делай на максимум', 'в долгую', 'полный прогон', or asks for maximum depth with a multi-agent team."
+    },
+    {
+      "name": "memory-bank",
+      "source": "./skills/memory-bank",
+      "description": "Use to persist project knowledge across sessions — maintains a memory-bank/ archive (MEMORY.md) with decisions, named builds, offsets, environment quirks. Triggers at project start, after shipping a build or artifact, when the user says \"remember this\" / \"запомни\" / \"занеси в банк\", or at session start whenever memory-bank/ exists in the workspace."
+    },
+    {
+      "name": "minecraft-cheats",
+      "source": "./skills/minecraft-cheats",
+      "description": "Source-driven Minecraft cheat work. Routes every question to a verified local source or reference repo (Fabric mixin client, JVM agent, JNI/JVMTI internal DLL, Bedrock packet relay, Grim/Vulcan/NCP checks) instead of improvising. Use for Minecraft cheat clients, module design, and AC bypass research; compose with cheat-development, game-math, gui, anticheat-bypass."
+    },
+    {
+      "name": "mobile-reverse",
+      "source": "./skills/mobile-reverse",
+      "description": "Use for authorized Android or iOS application reverse engineering and security testing, including APK or IPA analysis, runtime instrumentation, SSL pinning, and platform protection checks."
+    },
+    {
+      "name": "mobile-security",
+      "source": "./skills/mobile-security",
+      "description": "Analyze Android or iOS game-security trust boundaries, packages, native code, platform integrity, instrumentation, attestation, and signing. Use when mobile OS or device behavior is central."
+    },
+    {
+      "name": "ot-ics",
+      "source": "./skills/ot-ics",
+      "description": "Use for authorized OT/ICS security assessment covering Purdue model zoning, PLC/SCADA exposure, industrial protocol discovery, and safe passive-first evaluation."
+    },
+    {
+      "name": "patch-diff-exploit",
+      "source": "./skills/patch-diff-exploit",
+      "description": "N-day 补丁差分到利用。从厂商发布的补丁里反推漏洞点、写 PoC、做成可用的攻击模块。 适用场景：已知 CVE 编号但只有补丁没有 PoC、SRC/红队需要打击未及时更新的资产、N-day 武器化、Patch Tuesday 跟进。 核心方法：拿 before/after 二进制 → 对齐符号 → 二进制 diff → 看新增的安全检查反推 bug class → 写 PoC 触发漏洞。 触发关键词：N-day、Nday、补丁差分、patch diff、patch tuesday、1day、binary diff 漏洞、bindiff 利用、ghidriff、Diaphora、补丁分析、CVE 复现、漏洞还原、补丁反推、N-day 武器化。"
+    },
+    {
+      "name": "pentest-tools",
+      "source": "./skills/pentest-tools",
+      "description": "主动渗透测试工具链。覆盖信息收集、端口扫描、漏洞扫描、Web 渗透、SQL 注入、目录爆破、密码破解等场景。 通过 MCP server（pentestMCP / mcp-security-hub）将 20+ 安全工具暴露给 AI agent。 触发关键词：渗透测试、端口扫描、Nmap、漏洞扫描、Nuclei、SQL 注入、SQLMap、目录爆破、FFUF、密码破解、Hashcat、信息收集、子域名、Web 渗透、ZAP、Burp。"
+    },
+    {
+      "name": "perf-profiling",
+      "source": "./skills/perf-profiling",
+      "description": "Measure before optimizing — baseline, benchmark methodology, flamegraph reading, allocation and lock profiling, latency percentiles, and a budget for the fix. Use when something is \"slow\", when a benchmark claim needs proof, or before shipping a hot-path change. Compose with systematic-debugging and verification-before-completion."
+    },
+    {
+      "name": "protector-triage",
+      "source": "./skills/protector-triage",
+      "description": "Identify packer/protector via DIE and route to the matching unpacker. Only for \"what is this packed with\" + unpacking; auth cracks → cheat-crack-pipeline; VMP devirt theory → atlas."
+    },
+    {
+      "name": "protocol-reverse",
+      "source": "./skills/protocol-reverse",
+      "description": "Use for authorized reverse engineering of custom binary protocols, Protobuf/gRPC, WebSocket frames, and PCAP-driven protocol recovery."
+    },
+    {
+      "name": "protocol-teardown",
+      "source": "./skills/protocol-teardown",
+      "description": "Game network-protocol reverse engineering — capture, transport and framing identification, encryption-layer discovery, MITM proxy craft, packet replay and fuzzing. Use when traffic is the target or the auth/telemetry boundary sits on the wire. For server authority logic use game-server-security; for behavioral telemetry use behavioral-evasion; for hooking pinned TLS use frida-instrumentation."
+    },
+    {
+      "name": "pwn-chain",
+      "source": "./skills/pwn-chain",
+      "description": "从逆向走到可用利用 (Working Exploit) 的全链路工程化方法。 适用场景：拿到了二进制 + 漏洞点 + 目标环境，需要写出一个能稳定打通的 exploit（不是只能本地复现一下、远程一打就崩的脚本）。 覆盖三大方向：栈溢出 / 堆利用 / 内核 pwn。强调\"CTF 本地通 → 真实远程稳定打通\"的工程差距：libc 版本错配、堆喷射时序、SMEP/SMAP/KASLR、栈对齐、远程缓冲。 核心工具链：pwntools + GEF/pwndbg + ROPgadget/Ropper + one_gadget + libc-database + qemu-system 内核调试。 触发关键词：pwn、栈溢出、堆溢出、ROP、ret2libc、ret2csu、one_gadget、libc-database、堆利用、tcache、fastbin、unsorted bin、kernel pwn、kROP、SMEP、SMAP、KASLR、modprobe_path、pwntools、GEF、pwndbg。"
+    },
+    {
+      "name": "radare2",
+      "source": "./skills/radare2",
+      "description": "Use this skill whenever the user wants to analyze binaries with radare2/r2 from the command line, including reverse engineering, disassembly, function analysis, strings/import inspection, patching, binary diffing, hex inspection, or r2 scripting. Also use it when the user mentions PE/ELF/Mach-O/DEX/WASM files together with CLI analysis, `rabin2`, `rasm2`, `radiff2`, `r2pipe`, or asks for radare2 command help on Windows/Linux/macOS."
+    },
+    {
+      "name": "radio-sdr",
+      "source": "./skills/radio-sdr",
+      "description": "Use for authorized RF/SDR security research including signal identification, replay feasibility study in shielded labs, and wireless protocol analysis outside classic Wi-Fi."
+    },
+    {
+      "name": "refactoring",
+      "source": "./skills/refactoring",
+      "description": "Change structure without changing behavior — characterization tests first, small reversible steps, seam identification, strangler pattern, and a rollback point at every stage. Use when splitting a module, renaming across a codebase, extracting a dependency, or untangling a 500-line function. Compose with test-writer and verification-before-completion."
+    },
+    {
+      "name": "repo-map",
+      "source": "./skills/repo-map",
+      "description": "Build and consult a working map of a codebase before changing it — entry points, build commands, module boundaries, data flow, and gotchas. Use at the start of any task in an unfamiliar or large project."
+    },
+    {
+      "name": "research-digest",
+      "source": "./skills/research-digest",
+      "description": "Research a question across sources and return a compressed, sourced answer that separates verified fact from inference. Use for \"найди\", \"разберись что это\", comparing options, or any question where current or external information matters."
+    },
+    {
+      "name": "reverse-engineering",
+      "source": "./skills/reverse-engineering__reverse",
+      "description": "Provides reverse engineering techniques. Use when the main job is to understand how a compiled, obfuscated, packed, or virtualized target works before exploiting or solving it, including binaries, APKs, WASM, firmware, custom VMs, bytecode, malware-like loaders, and anti-debug or anti-analysis logic. Do not use it when the vulnerability is already understood and the remaining task is exploitation; use pwn instead. Do not use it for pure web workflows, log or disk forensics, or standalone crypto problems unless reversing the implementation is the real blocker."
+    },
+    {
+      "name": "reverse-engineering-acgs",
+      "source": "./skills/reverse-engineering__acgs",
+      "description": "Analyze supplied game binaries, protection components, drivers, dumps, or traces through reproducible disassembly, decompilation, debugging, diffing, and interface reconstruction."
+    },
+    {
+      "name": "reverse-engineering-desktop",
+      "source": "./skills/reverse-engineering__desktop",
+      "description": "Reproducible disassembly/decompilation/debugging of game binaries, protectors, drivers, dumps. For unpacking/protector routing use protector-triage; for VMP devirt see atlas vmprotect-unpacking.md."
+    },
+    {
+      "name": "reverse-skill-router",
+      "source": "./skills/reverse-skill-router",
+      "description": "Routes reverse engineering, binary analysis, APK/mobile, .NET, JS frontend, firmware, protocol, malware, pwn, EDR bypass, Windows AD, cloud, API, CTF, pentest and reporting tasks to the reverse-skill module that owns the workflow, then drives the module's own toolchain. Use when a task names a binary, APK, IPA, obfuscated JS, PCAP, firmware image, CTF challenge, or a security target, or when the right tool (IDA, radare2, Ghidra, jadx, Frida, dnSpy, Burp) is unclear."
+    },
+    {
+      "name": "reverser-firmware",
+      "source": "./skills/reverser-firmware",
+      "description": "Router / IoT firmware extraction — unpack nested filesystems, locate web server, find backdoor credentials."
+    },
+    {
+      "name": "reverser-overview",
+      "source": "./skills/reverser",
+      "description": "Root pointer for the binary reversing lane — routes to triage, firmware, packer unpacking, ROP, anti-debug sub-playbooks."
+    },
+    {
+      "name": "reverser-triage",
+      "source": "./skills/reverser-triage",
+      "description": "Fast-path binary triage — format/arch/mitigations, high-signal strings and imports in under a minute."
+    },
+    {
+      "name": "skill-creator",
+      "source": "./skills/skill-creator",
+      "description": "Author, audit, or fix an OpenCode SKILL.md — naming, frontmatter, description engineering, body structure, and placement. Use when the user wants to create a new skill, improve one that is not triggering, or review a skills directory."
+    },
+    {
+      "name": "src-hunter",
+      "source": "./skills/src-hunter",
+      "description": "实战 SRC / 众测 / Bug bounty 漏洞挖掘工作流 skill。包含：5 阶段方法论（intake → recon → enum → hunt → report）、19 个攻击类 playbook（SQLi/XSS/RCE/SSRF/IDOR/CSRF/Path Traversal/File Upload/SSTI/XXE/Race/HTTP Smuggling/OAuth/JWT/SAML/GraphQL/Mobile/LLM/DoS）、305 个结构化 payload、263 个 WAF/EDR 绕过变体、2887 份 HackerOne 真实 High/Critical 已披露案例、77,000+ WooYun 案例统计、国产 OA / 中间件指纹库、银行 / 电信行业垂直 playbook。当用户提到 \"src 挖洞 / src 漏洞挖掘 / bug bounty / 众测 / hackerone / 漏洞赏金 / SRC / 任意 X 漏洞 / 渗透测试\" 或问\"如何挖某个目标 / 怎么测某个 API / 如何绕过 WAF\" 时触发。"
+    },
+    {
+      "name": "subagent-driven-development",
+      "source": "./skills/subagent-driven-development",
+      "description": "Use when executing implementation plans with independent tasks in the current session"
+    },
+    {
+      "name": "supply-chain-security",
+      "source": "./skills/supply-chain-security",
+      "description": "Use for software supply-chain security assessment covering SBOM, SCA, CI/CD pipelines, container images, build integrity, dependency provenance, and vulnerability reachability."
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "./skills/systematic-debugging",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes"
+    },
+    {
+      "name": "test-driven-development",
+      "source": "./skills/test-driven-development",
+      "description": "Use when implementing any feature or bugfix, before writing implementation code"
+    },
+    {
+      "name": "test-writer",
+      "source": "./skills/test-writer",
+      "description": "Write and run tests for a function, module, or bug fix — happy path, boundaries, and a regression test for the specific defect. Use when the user asks to add tests, cover code, or lock in a fix."
+    },
+    {
+      "name": "thick-client",
+      "source": "./skills/thick-client",
+      "description": "Use for authorized security testing of desktop thick clients including local storage, update channels, IPC, traffic, and client-side trust boundaries."
+    },
+    {
+      "name": "threat-hunting",
+      "source": "./skills/threat-hunting",
+      "description": "Use for blue-team threat hunting, detection engineering with Sigma/YARA, SIEM query design, and incident detection validation."
+    },
+    {
+      "name": "threat-intelligence",
+      "source": "./skills/threat-intelligence",
+      "description": "Use for authorized OSINT and cyber threat intelligence that enriches IOCs, campaigns, impersonation, scams, or threat actors from public sources. Includes bounded X/Twitter search through Xquik, source preservation, corroboration, and evidence handoff."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./skills/ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 192 product palettes and reasoning profiles, 74 font pairings, 120 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks."
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "./skills/verification-before-completion",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always"
+    },
+    {
+      "name": "vizavi-motion",
+      "source": "./skills/vizavi-motion",
+      "description": "Создавай и дорабатывай оригинальные motion-ролики, продуктовые анимации и кинетическую типографику: от идеи и динамической раскадровки до проверенного экспорта."
+    },
+    {
+      "name": "web-exploitation",
+      "source": "./skills/web-exploitation",
+      "description": "Web and API exploitation — SQLi/NoSQLi, SSRF, auth bypass (JWT/session/OAuth/IDOR), XSS with CSP bypass, deserialization (Java/.NET/Python/PHP), file upload, SSTI. Request-level evidence discipline. Use for any web pentest, API testing, or \"break this login/form/upload\" target. For binary memory exploitation use exploit-dev."
+    },
+    {
+      "name": "web-research",
+      "source": "./skills/web-research",
+      "description": "Use whenever a question needs the internet — current events, releases, versions, pricing, news, docs, error messages, unfamiliar APIs/libraries, \"which is better\" comparisons, or anything possibly changed after training data. Also use to verify any claim the user will act on. Covers search strategy, source selection, cross-checking, and cited answers. Triggers even when the user does not say \"search\" or \"google\". Trigger it also whenever you are unsure, do not understand something, or are about to guess — search first, look at how other people did it, avoid making a new mistake."
+    },
+    {
+      "name": "wifi-wireless",
+      "source": "./skills/wifi-wireless",
+      "description": "Use for authorized wireless security assessment including Wi-Fi capture, WPA handshake analysis, rogue AP detection research, and lab-only deauth testing."
+    },
+    {
+      "name": "windows-ad",
+      "source": "./skills/windows-ad",
+      "description": "Use for authorized Active Directory and Windows identity attacks including Kerberos, AD CS, BloodHound paths, NTLM relay, and domain privilege escalation research."
+    },
+    {
+      "name": "windows-kernel-security",
+      "source": "./skills/windows-kernel",
+      "description": "Analyze Windows driver trust, callbacks, IRQL, kernel memory, DSE, PatchGuard, VBS/HVCI, ETW, crash evidence, and build-specific internals for authorized game-security research."
+    },
+    {
+      "name": "writing-plans",
+      "source": "./skills/writing-plans",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code"
+    }
+  ]
+}
